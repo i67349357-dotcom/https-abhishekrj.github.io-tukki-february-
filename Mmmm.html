@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tukki – February Special</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;color:#fff}
+
+/* 💗 3D PINK HEART BACKGROUND */
+body{
+  background:radial-gradient(circle at top,#ffb3d9,#ff5fa2,#2a0018);
+}
+#hearts{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+}
+.heart{
+  position:absolute;
+  width:20px;height:20px;
+  background:#ff5fa2;
+  transform:rotate(45deg);
+  animation:float 6s linear infinite;
+}
+.heart::before,.heart::after{
+  content:'';
+  position:absolute;
+  width:20px;height:20px;
+  background:#ff5fa2;
+  border-radius:50%;
+}
+.heart::before{top:-10px;left:0}
+.heart::after{left:-10px;top:0}
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(45deg);opacity:1}
+  100%{transform:translateY(-10vh) rotate(45deg);opacity:0}
+}
+
+/* Pages */
+.page{display:none;width:100%;height:100%;align-items:center;justify-content:center;padding:20px;text-align:center}
+.page.active{display:flex}
+
+/* Card */
+.card{
+  background:rgba(0,0,0,.6);
+  padding:25px;
+  border-radius:22px;
+  max-width:520px;width:100%;
+  box-shadow:0 0 40px rgba(255,92,138,.7);
+}
+
+input,button{
+  width:100%;padding:12px;margin-top:12px;
+  border:none;border-radius:8px;font-size:16px
+}
+button{background:#ff5c8a;color:#fff;cursor:pointer}
+
+.btn-row{display:flex;gap:15px}
+.shayari{margin-top:15px;font-style:italic;line-height:1.7;white-space:pre-line}
+
+/* 3D Day Icon */
+.day{
+  width:160px;height:160px;
+  margin:10px auto;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ffd1e8,#ff5fa2);
+  box-shadow:
+    inset -15px -15px 30px rgba(255,255,255,.6),
+    inset 15px 15px 30px rgba(0,0,0,.3),
+    0 20px 40px rgba(255,92,138,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:60px;
+  animation:float2 3s ease-in-out infinite;
+}
+@keyframes float2{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+  100%{transform:translateY(0)}
+}
+
+/* Popup */
+.popup{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;align-items:center;justify-content:center
+}
+.popup .box{
+  background:#111;padding:25px;border-radius:15px;
+  box-shadow:0 0 25px #ff5c8a;
+  max-width:420px
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div class="card">
+    <h2>Welcome Tukki</h2>
+    <input id="u" placeholder="Username">
+    <input id="p" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="card">
+    <h2>Ek Aakhri Sawal…</h2>
+    <p>Kya tum ab bhi mujhe pyaar karti ho?</p>
+    <div class="btn-row">
+      <button onclick="goFeb()">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEB DAYS -->
+<div class="page" id="p3">
+  <div class="card">
+    <div class="day" id="icon"></div>
+    <h2 id="title"></h2>
+    <div class="shayari" id="text"></div>
+    <button onclick="next()">Next</button>
+  </div>
+</div>
+
+<!-- LAST PAGE 1 -->
+<div class="page" id="p4">
+<div class="card" style="max-height:85%;overflow:auto">
+<p class="shayari">
+Suno mujhe tumse pyaar itna hai ki tumko main kabhi nahi bhool sakta hoon…
+Lekin tumko bhi pata hai hum alag kyun hue hain…
+Tumhein yaad hoga maine kuch faisle bhagwan ke upar chhod diye the tumhare saamne,
+Aur ye unka hi faisla hai…
+
+Mujhe nahi jaan-na tum sahi ho ya galat,
+Agar tum sahi ho to apne karma par bharosa rakhna,
+Uski saza mujhe zaroor milegi…
+
+Maine hamesha tumhare liye achha hi chaha tha…
+Par kya karein jitna naseeb mein likha hota hai utna hi milta hai…
+</p>
+<button onclick="show('p5')">Next</button>
+</div>
+</div>
+
+<!-- LAST PAGE 2 -->
+<div class="page" id="p5">
+<div class="card" style="max-height:85%;overflow:auto">
+<p class="shayari">
+Main haath jod kar request karta hoon ki mujhe ab tumse koi sambandh nahi rakhna hai,
+Isliye kisi bhi tarah se contact karne ki koshish mat karna…
+Na kisi ke phone se, na message ke zariye…
+Apne aap ko meri nazron mein aur mat giraana…
+Main hamesha chahunga ki tum khush raho…
+
+Lekin itna yaad rakhna,
+Jo umar chal rahi hai usmein sab khush ho jaate hain,
+Par meri yaad tab aayegi jab tumhara liya hua faisla
+tumhari soch ko sirf ek hi jagah le jaayega…
+( yahan thodi der ka khamosh sa ehsaas )
+
+Tab meri di hui saari gyaan ki baatein yaad aayengi tumhein…
+Khair, ab zyada nahi bolna chahta…
+Bas mujhe ab kisi bhi tarah pareshan mat karna…
+Ye aakhri baar hai…
+</p>
+<button onclick="popup()">Delete All Memories</button>
+</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="pop">
+  <div class="box">
+    <p>are yrr ek baat bolna to bhul hi gya</p>
+    <button onclick="show('p6');pop.style.display='none'">Next</button>
+  </div>
+</div>
+
+<!-- QUESTION -->
+<div class="page" id="p6">
+  <div class="card">
+    <p>hamare bhaiya ka naam kya hain</p>
+    <input id="ans">
+    <button onclick="check()">Next</button>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p7">
+  <div class="card">
+<p class="shayari">
+Ki Ab kon sa kira hain jiske nishan
+Tumare showroom Wale Mujhe dikhane ka try kr rhe hai.
+
+Khair chor ye Teri presnol matter hai.
+Chal ab alvida khyal rkhna tum apna
+</p>
+<button onclick="window.close()">Take Care</button>
+  </div>
+</div>
+
+<script>
+const pages=document.querySelectorAll('.page');
+function show(id){pages.forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function login(){
+ if(u.value==='9311405355' && p.value.toLowerCase()==='tukki') show('p2');
+ else alert('Galat username ya password');
+}
+no.onclick=()=>{no.innerText='Yes';no.onclick=goFeb}
+function goFeb(){show('p3');load()}
+
+const days=[
+['Rose Day 🌹','🌹','🌹 Shayari 1:\nGulab dene ka haq chala gaya,\npar kaante aaj bhi dil me chubhte hain…\n\n🌹 Shayari 2:\nJo gulab maine tumhare liye sambhal ke rakha tha,\nwo aaj bhi murjha kar mera intezaar karta hai…\nBilkul tumhari tarah…'],
+['Propose Day 💍','💍','💍 Shayari 1:\nIzhaar karne me der nahi hui thi,\npar tumne sun-ne se pehle hi faisla kar liya…\n\n💍 Shayari 2:\nRoz dil tumse kehta hai — ruk jao,\npar tumhari khamoshi har roz mana kar deti hai…'],
+['Chocolate Day 🍫','🍫','🍫 Shayari 1:\nMeethi baatein tumse seekhi thi,\npar kadwa sach tumne sikha diya…\n\n🍫 Shayari 2:\nJo mithaas tumhari baaton me thi,\nwo ab sirf yaadon me reh gayi hai…'],
+['Teddy Day 🧸','🧸','🧸 Shayari 1:\nGale lagane ke liye teddy reh gaya,\nkyunki tumne apni baahon se nikaal diya…\n\n🧸 Shayari 2:\nRaat ko jab sab so jaate hain,\nmain us teddy se baat karta hoon…\nkyunki wo tumhari tarah chup nahi hota…'],
+['Promise Day 🤞','🤞','🤞 Shayari 1:\nWaade maine tode nahi,\npar tumne bharosa tod diya…\n\n🤞 Shayari 2:\nTumne kaha tha saath rahoge,\npar ye nahi bataya tha ki kab tak…'],
+['Hug Day 🤍','🤍','🤍 Shayari 1:\nEk baar gale laga leti,\nshayad sab theek ho jaata…\n\n🤍 Shayari 2:\nAb jab bhi koi paas aata hai,\nmeri rooh tumhara naam le leti hai…'],
+['Kiss Day 💋','💋','💋 Shayari 1:\nLabon tak baat pahunchi hi nahi,\ndil pehle hi toot gaya…\n\n💋 Shayari 2:\nTumhari khamoshi ne woh kaam kar diya,\njo alfaaz bhi nahi kar paaye…'],
+['Valentine Day ❤️','❤️','❤️ Shayari 1:\nAaj sab ke haath me haath hai,\naur mere haath me sirf yaadein…\n\n❤️ Shayari 2:\nTum meri mohabbat thi,\nho,\naur shayad hamesha rahogi…'],
+['Slap Day 👋','👋','👋 Shayari 1:\nEk thappad maar deti,\ndil todne se kam dard hota…\n\n👋 Shayari 2:\nTumne chup reh kar wo kiya,\njo gusse me bhi nahi hota…'],
+['Kick Day 🦵','🦵','🦵 Shayari 1:\nZindagi se nikaal diya tumne,\npar dil se nahi nikaal paayi…\n\n🦵 Shayari 2:\nMain gira nahi tha,\nbas tumne thaamne se mana kar diya…'],
+['Perfume Day 🌸','🌸','🌸 Shayari 1:\nTumhari khushboo aaj bhi\nmere kapdon me reh jaati hai…\n\n🌸 Shayari 2:\nLog perfume badalte hain,\nmain yaadein nahi badal paata…'],
+['Flirt Day 🙂','🙂','🙂 Shayari 1:\nMuskurahat fake ho sakti hai,\npar pyaar nahi…\n\n🙂 Shayari 2:\nTum hans kar baat karti rahi,\nmain toot kar chup ho gaya…'],
+['Confession Day 🕯️','🕯️','🕯️ Shayari 1:\nKaash tumne sach bol diya hota,\nkam se kam main jhooth me to na jeeta…\n\n🕯️ Shayari 2:\nMain aaj bhi maan leta hoon tumhe,\nagar tum ek baar sach keh deti…'],
+['Missing Day 💔','💔','💔 Shayari 1:\nTumhe miss karna ab pyaar nahi,\nroz ki aadat ban chuki hai…\n\n💔 Shayari 2:\nTum paas nahi ho,\nphir bhi har din mujhe chhod kar jaati ho…']
+];
+
+let i=0;
+function load(){
+ title.innerText=days[i][0];
+ icon.innerText=days[i][1];
+ text.innerText=days[i][2];
+}
+function next(){i++; i<days.length?load():show('p4')}
+
+function popup(){pop.style.display='flex'}
+function check(){
+ if(ans.value.toLowerCase()==='rajendra bhaiya') show('p7');
+ else alert('Galat jawab');
+}
+
+/* hearts */
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=4+Math.random()*4+'s';
+ document.getElementById('hearts').appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+},300);
+</script>
+
+</body>
+</html>
